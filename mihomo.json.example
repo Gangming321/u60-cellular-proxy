@@ -1,0 +1,65 @@
+{
+  "mode": "rule",
+  "ipv6": false,
+  "log-level": "warning",
+  "allow-lan": false,
+  "dns": {
+    "enable": false
+  },
+  "proxies": [
+    {
+      "name": "cellular-direct",
+      "type": "direct",
+      "udp": true,
+      "interface-name": "rmnet_data0"
+    }
+  ],
+  "listeners": [
+    {
+      "name": "cellular-lan",
+      "type": "mixed",
+      "port": 1080,
+      "listen": "192.168.130.1",
+      "udp": true,
+      "users": [
+        {
+          "username": "u60",
+          "password": "CHANGE_ME"
+        }
+      ],
+      "proxy": "cellular-direct"
+    },
+    {
+      "name": "cellular-local",
+      "type": "mixed",
+      "port": 1080,
+      "listen": "127.0.0.1",
+      "udp": true,
+      "users": [
+        {
+          "username": "u60",
+          "password": "CHANGE_ME"
+        }
+      ],
+      "proxy": "cellular-direct"
+    },
+    {
+      "name": "cellular-transparent",
+      "type": "tun",
+      "device": "u60cell0",
+      "stack": "gvisor",
+      "mtu": 1400,
+      "auto-route": false,
+      "auto-detect-interface": false,
+      "dns-mode": "disabled",
+      "dns-hijack": [],
+      "inet4-address": [
+        "198.19.230.1/30"
+      ],
+      "proxy": "cellular-direct"
+    }
+  ],
+  "rules": [
+    "MATCH,REJECT"
+  ]
+}
